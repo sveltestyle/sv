@@ -22,6 +22,10 @@ handles this. Icons are Material Symbols ligatures:
 <span class="material-symbols-outlined">dashboard</span>
 ```
 
+To run offline, import `@sveltestyle/library/css/no-fonts` instead, bundle Inter
+and Material Symbols yourself (e.g. Fontsource), and set `--font-sans` and
+`--font-icons` to the names of your copies.
+
 Optional custom theme — load *after* the library CSS, overrides the tokens:
 
 ```js
@@ -91,7 +95,9 @@ snippets: `header`, `actions`, `footer`
 Use `padding="none"` when the body is a `Table`.
 
 ### Table
-`columns` `rows` `sortable` `striped` `emptyText` · snippet `cell(row, col)`.
+`columns` `rows` `sortable` `striped` `compact` `emptyText` `rowKey` `rowClass(row)` ·
+`expanded` ($bindable, keys) · `onexpand(row, key)` · snippets `cell(row, col)`, `empty`,
+`detail(row)` (makes rows expandable; set `rowKey` when rows are refetched).
 Column: `{ key, label, sortable?, align?, width? }`. Sorting is client-side and
 non-destructive. `sortable` on the table enables it everywhere — set
 `sortable: false` per column to opt out (**always do this for action columns**).
@@ -109,7 +115,7 @@ through to `{row[col.key]}`.
 
 ### Modal
 `open` ($bindable) · `size`: sm | md | lg | xl | full · `drawer` · `closeOnBackdrop` ·
-`title` · `subtitle` · snippets `header`, `footer`. Closes on Escape.
+`title` · `subtitle` · `onclose` · snippets `header`, `footer`. Closes on Escape.
 
 ```svelte
 <Modal bind:open={show} title="Edit" size="lg">
@@ -138,6 +144,17 @@ Item: `{ label, icon?, onclick?, href?, danger?, disabled?, divider? }`.
 ### Badge / Alert
 `Badge` — `variant`: default | primary | success | warning | error | info · `dot`
 `Alert` — `variant`: info | success | warning | error · `title`
+
+### Chip / EmptyState
+`Chip` — a label, tag or active filter: `icon` `href` `mono` `onremove` `removeLabel`
+`EmptyState` — in place of content: `title` `description` `icon` `loading` `compact` ·
+`variant`: default | error · children = actions
+
+```svelte
+{#if loading}<EmptyState loading title="Loading orders…" />
+{:else if error}<EmptyState variant="error" title="Could not load orders" description={error} />
+{:else if !orders.length}<EmptyState icon="inbox" title="No orders yet" />{/if}
+```
 
 ### Accordion / AccordionItem
 `Accordion` — `variant`: default | separated | minimal | flush · `multiple`
@@ -171,6 +188,7 @@ Use `variant="flush"` inside a `Card padding="none"`.
 | Component | Key props (all values are `$bindable`) |
 |---|---|
 | `Input` | `value` `type` `placeholder` `iconLeft` `iconRight` `size` `error` `success` `readonly` `disabled` |
+| `SearchInput` | `value` `placeholder` `size` `disabled` — filter box with a clear button |
 | `Textarea` | `value` `rows` `resize`: none/vertical/horizontal/both `error` `success` |
 | `Select` | `value` — put `<option>`s in the default slot |
 | `Toggle` | `checked` `label` |
@@ -236,6 +254,10 @@ Every layout takes a plain-data `menu` — never markup:
   ]
 }
 ```
+`brand` also takes `image` (instead of `icon`) and, in sidebars, a `caption`.
+`LeftBarLayout` / `RightBarLayout` also take `collapsible`, `collapsed` ($bindable)
+and an `itemAction(item)` snippet, and items there may set `open: true` (start
+expanded) or `split: true` (with `href`: a link that also has children).
 Sidebars auto-expand a parent whose child is active. Top bars render `children`
 as a flyout. Use the route path as `id` and drive `active` from the URL.
 

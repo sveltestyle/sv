@@ -2,9 +2,7 @@
 // Drift guard for AGENTS.md.
 //
 // The brief is the contract we hand to a consumer's AI assistant. If it drifts
-// from the real API, the assistant confidently generates broken code — which is
-// exactly how the previous CLAUDE.md ended up naming a package that 404s and
-// omitting 27 exports.
+// from the real API, the assistant confidently generates broken code.
 //
 // Checks:
 //   1. Every export of the library appears somewhere in the brief.

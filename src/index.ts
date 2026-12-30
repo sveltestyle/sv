@@ -39,7 +39,7 @@ const options = defineAddonOptions()
 		default: true
 	})
 	.add('aiDocs', {
-		question: 'Add AI assistant docs (AGENTS.md + CLAUDE.md)?',
+		question: 'Add AI assistant docs (AGENTS.md)?',
 		type: 'boolean',
 		default: true
 	})
@@ -121,15 +121,6 @@ export default defineAddon({
 		// ── AI assistant docs ────────────────────────────────────────────
 		if (options.aiDocs) {
 			sv.file('AGENTS.md', transforms.text(() => shipped('AGENTS.md')));
-
-			// Claude Code reads CLAUDE.md, not AGENTS.md — `@AGENTS.md` is the
-			// documented way to pull one into the other. Never clobber an
-			// existing CLAUDE.md; append the import instead.
-			sv.file('CLAUDE.md', (content) => {
-				if (!content.trim()) return '@AGENTS.md\n';
-				if (content.includes('@AGENTS.md')) return false; // already wired
-				return `${content.trimEnd()}\n\n@AGENTS.md\n`;
-			});
 		}
 	}
 });

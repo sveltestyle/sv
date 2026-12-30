@@ -38,7 +38,7 @@ npx sv add @sveltestyle/sv="layout:floating+theme:starter+demo:yes+aiDocs:yes"
 | `layout` | `floating` \| `bar` \| `rail` \| `none` | `floating` | Which app shell to generate (see below). `none` only wires up the library. |
 | `theme` | `starter` \| `default` | `starter` | `starter` writes `src/lib/theme.css` with every design token so you can edit it. `default` uses the library's built-in theme. |
 | `demo` | `yes` \| `no` | `yes` | Replaces `src/routes/+page.svelte` with a page showing off the components. |
-| `aiDocs` | `yes` \| `no` | `yes` | Adds `AGENTS.md` and a `CLAUDE.md` that imports it. |
+| `aiDocs` | `yes` \| `no` | `yes` | Adds `AGENTS.md` that imports it. |
 
 ### Layouts
 
@@ -65,10 +65,9 @@ yourself.
 | `src/lib/theme.css` | *(theme = `starter`)* Every design token with its default value. |
 | `src/routes/+page.svelte` | *(demo = `yes`)* A demo dashboard: cards, a sortable table, form controls, a modal, alerts, badges and a progress bar. |
 | `AGENTS.md` | *(aiDocs = `yes`)* A brief that teaches AI assistants the library's real API. |
-| `CLAUDE.md` | *(aiDocs = `yes`)* Created with `@AGENTS.md`. If you already have a `CLAUDE.md`, the import line is appended to it instead. |
 
 Running the add-on twice is safe. It won't wrap the layout in a second
-`<Shell>` or add the `CLAUDE.md` import twice.
+`<Shell>` twice.
 
 If your root layout doesn't contain a recognisable `{@render children()}` tag,
 the CSS imports are still added, but the add-on won't guess where the shell

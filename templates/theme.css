@@ -100,11 +100,11 @@
   --radius-lg:   18px;
   --radius-full: 9999px;
   /* shadows.css */
-  --shadow-xs: 0 2px 4px 0 rgb(15 23 42 / 0.14),
-  --shadow-sm: 0 4px 10px -2px rgb(15 23 42 / 0.18),
-  --shadow-md: 0 12px 24px -6px rgb(15 23 42 / 0.20),
-  --shadow-lg: 0 28px 44px -10px rgb(15 23 42 / 0.24),
-  --shadow-xl: 0 44px 64px -16px rgb(15 23 42 / 0.28),
+  --shadow-xs: 0 2px 4px 0 rgb(15 23 42 / 0.14);
+  --shadow-sm: 0 4px 10px -2px rgb(15 23 42 / 0.18);
+  --shadow-md: 0 12px 24px -6px rgb(15 23 42 / 0.20);
+  --shadow-lg: 0 28px 44px -10px rgb(15 23 42 / 0.24);
+  --shadow-xl: 0 44px 64px -16px rgb(15 23 42 / 0.28);
   /* transitions.css */
   --duration-fast:   100ms;
   --duration-normal: 200ms;
